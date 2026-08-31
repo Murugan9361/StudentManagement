@@ -19,19 +19,25 @@ import {
 import NotFound from "./Component/NotFound";
 import Login from "./Component/Login";
 import ProtectedRoute from "./Component/ProtectedRoute";
+import Assemble from "./Component/Assemble";
+import Dashboard from "./Component/Dashboard";
 function App() {
   return (
     <>
       <Router>
         <Routes>
           <Route path="/" element={<Login />} />
-          <Route element={<ProtectedRoute/>}>
-            <Route path="/home" element={<Home />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/contact" element={<Contact />} />
-            <Route path="/skill" element={<Skill />} />
-            <Route path="*" element={<NotFound />} />
+          <Route element={<ProtectedRoute />}>
+            <Route path="/dashboard" element={<Assemble />}>
+              <Route index element={<Dashboard/>}/>
+              <Route path="home" element={<Home />} />
+              <Route path="about" element={<About />} />
+              <Route path="contact" element={<Contact />} />
+              <Route path="skill" element={<Skill />} />
+         
+            </Route>
           </Route>
+              <Route path="*" element={<NotFound />} />
         </Routes>
       </Router>
     </>
